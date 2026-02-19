@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red de Acompañamiento Hospitalario - Presentación</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .slide { min-height: 100vh; display: none; }
+        .slide.active { display: flex; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #1e40af 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .progress-bar { transition: width 0.3s ease; }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; background: #3b82f6; cursor: pointer; border-radius: 50%; }
+    </style>
+</head>
+<body class="bg-gray-100 overflow-hidden">
+
+<!-- NAVEGACIÓN FIJA -->
+<nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 px-6 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i class="fas fa-heart text-white"></i>
+            </div>
+            <span class="font-bold text-gray-800">Red Hospitalaria MVP</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <div class="hidden md:flex items-center space-x-2 text-sm text-gray-500">
+                <span>Diapositiva</span>
+                <span id="slide-number" class="font-bold text-blue-600">1</span>
+                <span>de</span>
+                <span>12</span>
+            </div>
+            <div class="flex space-x-2">
+                <button onclick="prevSlide()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button onclick="nextSlide()" class="p-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Barra de progreso -->
+    <div class="w-full bg-gray-200 h-1 mt-4">
+        <div id="progress-bar" class="bg-blue-600 h-1 progress-bar" style="width: 8%"></div>
+    </div>
+</nav>
+
+<!-- ============================================
+     SLIDE 1: PORTADA
+     ============================================ -->
+<div class="slide active gradient-bg items-center justify-center text-white p-8" id="slide-1">
+    <div class="text-center max-w-4xl fade-in">
+        <div class="mb-8">
+            <i class="fas fa-hospital text-6xl mb-6 opacity-80"></i>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Red de Acompañamiento<br>Hospitalario
+        </h1>
+        <p class="text-2xl md:text-3xl font-light mb-8 text-blue-100">
+            Conectando corazones, humanizando la hospitalización
+        </p>
+        <div class="flex flex-wrap justify-center gap-4 text-sm md:text-base">
+            <span class="px-4 py-2 bg-white/20 rounded-full backdrop-blur">
+                <i class="fas fa-rocket mr-2"></i>Propuesta MVP
+            </span>
+            <span class="px-4 py-2 bg-white/20 rounded-full backdrop-blur">
+                <i class="fas fa-calendar mr-2"></i>2024
+            </span>
+            <span class="px-4 py-2 bg-white/20 rounded-full backdrop-blur">
+                <i class="fas fa-users mr-2"></i>Presentación a Directivos
+            </span>
+        </div>
+        <div class="mt-12 text-blue-200">
+            <p class="text-lg">Haga clic en la flecha derecha para comenzar →</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 2: EL PROBLEMA
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24" id="slide-2">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">El Contexto</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">El Problema que Enfrentamos</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover border-t-4 border-red-500">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-user-slash text-3xl text-red-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Soledad Hospitalaria</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    Pacientes internados sin familiares cercanos ni recursos económicos para acompañamiento. La hospitalización se vuelve una experiencia aislante y deshumanizada.
+                </p>
+                <div class="mt-6 p-4 bg-red-50 rounded-lg">
+                    <p class="text-red-800 font-semibold text-sm">📊 Dato: 30% de pacientes de larga estadía no reciben visitas regulares</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover border-t-4 border-orange-500">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-heart-broken text-3xl text-orange-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Impacto Emocional</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    La soledad prolongada afecta la recuperación, aumenta la ansiedad y depresión, y reduce la adherencia al tratamiento médico.
+                </p>
+                <div class="mt-6 p-4 bg-orange-50 rounded-lg">
+                    <p class="text-orange-800 font-semibold text-sm">⚠️ Consecuencia: Mayor tiempo de hospitalización y readmisiones</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 card-hover border-t-4 border-yellow-500">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-hand-holding-medical text-3xl text-yellow-600"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Sobrecarga del Sistema</h3>
+                <p class="text-gray-600 text-lg leading-relaxed">
+                    El personal médico asume roles de contención emocional que no le corresponden, reduciendo su capacidad de atención clínica.
+                </p>
+                <div class="mt-6 p-4 bg-yellow-50 rounded-lg">
+                    <p class="text-yellow-800 font-semibold text-sm">🏥 Realidad: Enfermeras dedican 20% de su tiempo a contención emocional</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 3: LA SOLUCIÓN
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24 bg-blue-50" id="slide-3">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Nuestra Propuesta</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Una Red de Acompañamiento</h2>
+            <p class="text-xl text-gray-600 mt-4 max-w-3xl mx-auto">
+                Plataforma digital que conecta pacientes vulnerables con voluntarios verificados para acompañamiento emocional presencial
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-shield-alt text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">Voluntarios Verificados</h3>
+                        <p class="text-gray-600">Proceso de postulación, entrevista y capacitación antes de autorizar visitas.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-user-lock text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">Privacidad Garantizada</h3>
+                        <p class="text-gray-600">Datos sensibles encriptados, sin contacto directo fuera de la plataforma.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-clipboard-check text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">Control y Seguimiento</h3>
+                        <p class="text-gray-600">Registro de visitas, reportes obligatorios, sistema de alertas de incidentes.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-12 h-12 bg-orange-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-hands-helping text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900">Sin Costo para el Hospital</h3>
+                        <p class="text-gray-600">Modelo sostenido por la comunidad, sin carga presupuestaria institucional.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-2xl p-8">
+                <h4 class="text-lg font-bold text-gray-900 mb-6 text-center">¿Cómo funciona?</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-blue-50 rounded-lg">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold mr-4">1</div>
+                        <span class="text-gray-700">Coordinador social identifica paciente sin acompañamiento</span>
+                    </div>
+                    <div class="flex justify-center"><i class="fas fa-arrow-down text-gray-400"></i></div>
+                    <div class="flex items-center p-4 bg-green-50 rounded-lg">
+                        <div class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-4">2</div>
+                        <span class="text-gray-700">Sistema asigna voluntario compatible (máx. 2 pacientes)</span>
+                    </div>
+                    <div class="flex justify-center"><i class="fas fa-arrow-down text-gray-400"></i></div>
+                    <div class="flex items-center p-4 bg-purple-50 rounded-lg">
+                        <div class="w-8 h-8 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold mr-4">3</div>
+                        <span class="text-gray-700">Voluntario realiza visita presencial con check-in/out</span>
+                    </div>
+                    <div class="flex justify-center"><i class="fas fa-arrow-down text-gray-400"></i></div>
+                    <div class="flex items-center p-4 bg-orange-50 rounded-lg">
+                        <div class="w-8 h-8 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold mr-4">4</div>
+                        <span class="text-gray-700">Reporte post-visita y seguimiento continuo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 4: ROLES Y FUNCIONES
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24" id="slide-4">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Estructura</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Tres Roles, Un Objetivo</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Administrador -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="bg-blue-600 p-6 text-white text-center">
+                    <i class="fas fa-user-shield text-4xl mb-3"></i>
+                    <h3 class="text-2xl font-bold">Administrador</h3>
+                    <p class="text-blue-100">Hospital / Dirección</p>
+                </div>
+                <div class="p-6">
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Gestión de coordinadores</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Reportes estadísticos</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Configuración del sistema</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Gestión de incidentes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Auditoría de actividades</li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                        <p class="text-sm text-blue-800 font-semibold">👤 Perfil: Director médico, Jefe de servicio social</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coordinador -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="bg-green-600 p-6 text-white text-center">
+                    <i class="fas fa-user-nurse text-4xl mb-3"></i>
+                    <h3 class="text-2xl font-bold">Coordinador Social</h3>
+                    <p class="text-green-100">Trabajador social / Enfermería</p>
+                </div>
+                <div class="p-6">
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Registro de pacientes</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Asignación de voluntarios</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Programación de visitas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Seguimiento de casos</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Validación de reportes</li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-green-50 rounded-lg">
+                        <p class="text-sm text-green-800 font-semibold">👤 Perfil: Trabajador social, Coordinador de voluntariado</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Voluntario -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden card-hover">
+                <div class="bg-purple-600 p-6 text-white text-center">
+                    <i class="fas fa-hand-holding-heart text-4xl mb-3"></i>
+                    <h3 class="text-2xl font-bold">Voluntario</h3>
+                    <p class="text-purple-100">Comunidad</p>
+                </div>
+                <div class="p-6">
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Registro y postulación</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Confirmación de visitas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Check-in/out de visitas</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Reportes post-visita</li>
+                        <li class="flex items-center"><i class="fas fa-check text-green-500 mr-2"></i> Máximo 2 pacientes asignados</li>
+                    </ul>
+                    <div class="mt-6 p-4 bg-purple-50 rounded-lg">
+                        <p class="text-sm text-purple-800 font-semibold">👤 Perfil: Personas con vocación de servicio, +18 años</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 5: FUNCIONALIDADES DEL SISTEMA
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24 bg-gray-50" id="slide-5">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Tecnología</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Funcionalidades del MVP</h2>
+            <p class="text-xl text-gray-600 mt-4">Sistema completo listo para implementación piloto</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-user-plus text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Gestión de Pacientes</h4>
+                <p class="text-gray-600 text-sm">Registro con datos anonimizados, nivel de vulnerabilidad, restricciones de visita.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-users-cog text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Matching Inteligente</h4>
+                <p class="text-gray-600 text-sm">Algoritmo que considera disponibilidad, restricciones de género, carga máxima (2 pac/vol).</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-calendar-check text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Calendario de Visitas</h4>
+                <p class="text-gray-600 text-sm">Programación, confirmación, check-in manual, reporte post-visita obligatorio.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-exclamation-triangle text-orange-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Sistema de Alertas</h4>
+                <p class="text-gray-600 text-sm">Reporte de incidentes, sistema de reputación del voluntario, notificaciones automáticas.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-chart-line text-red-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Dashboard Analítico</h4>
+                <p class="text-gray-600 text-sm">Estadísticas en tiempo real, pacientes sin asignar, visitas realizadas, alertas pendientes.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-shield-alt text-indigo-600 text-xl"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Seguridad y Logs</h4>
+                <p class="text-gray-600 text-sm">Encriptación de datos sensibles, auditoría de actividades, control de acceso por roles.</p>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-blue-600 text-white rounded-xl p-6 text-center">
+            <h4 class="text-xl font-bold mb-2">Stack Tecnológico</h4>
+            <p class="text-blue-100">Laravel 10 + MySQL + API REST + Frontend Responsive (Blade/React)</p>
+            <p class="text-sm text-blue-200 mt-2">Código limpio, documentado, escalable y mantenible</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 6: SEGURIDAD Y PRIVACIDAD
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24" id="slide-6">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-red-600 font-semibold tracking-wide uppercase text-sm">Protección de Datos</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Seguridad por Diseño</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-green-500">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-lock text-green-500 mr-2"></i>
+                        Encriptación de Datos Sensibles
+                    </h4>
+                    <p class="text-gray-600">Los nombres reales de pacientes se almacenan encriptados. Solo el coordinador autorizado puede verlos.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-user-shield text-blue-500 mr-2"></i>
+                        Sin Contacto Externo
+                    </h4>
+                    <p class="text-gray-600">La plataforma impide el intercambio de datos de contacto personal. Todo comunicación pasa por el sistema.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-purple-500">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-clipboard-list text-purple-500 mr-2"></i>
+                        Auditoría Completa
+                    </h4>
+                    <p class="text-gray-600">Cada acción queda registrada: quién, qué, cuándo. Trazabilidad total para protección legal del hospital.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-orange-500">
+                    <h4 class="font-bold text-gray-900 mb-2 flex items-center">
+                        <i class="fas fa-certificate text-orange-500 mr-2"></i>
+                        Verificación de Voluntarios
+                    </h4>
+                    <p class="text-gray-600">Proceso de validación con documento de identidad, entrevista y capacitación antes de autorizar visitas.</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 text-white rounded-2xl p-8 shadow-2xl">
+                <h4 class="text-2xl font-bold mb-6 text-center">Cumplimiento Normativo</h4>
+                <div class="space-y-4">
+                    <div class="flex items-center p-4 bg-gray-800 rounded-lg">
+                        <i class="fas fa-check-circle text-green-400 text-2xl mr-4"></i>
+                        <div>
+                            <div class="font-semibold">Ley de Protección de Datos Personales</div>
+                            <div class="text-sm text-gray-400">Chile - Ley N° 19.628</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-800 rounded-lg">
+                        <i class="fas fa-check-circle text-green-400 text-2xl mr-4"></i>
+                        <div>
+                            <div class="font-semibold">Normativa de Privacidad Hospitalaria</div>
+                            <div class="text-sm text-gray-400">Resolución 33/2015 MINSAL</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-800 rounded-lg">
+                        <i class="fas fa-check-circle text-green-400 text-2xl mr-4"></i>
+                        <div>
+                            <div class="font-semibold">Estándares de Seguridad de la Información</div>
+                            <div class="text-sm text-gray-400">ISO 27001 (buenas prácticas)</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-blue-900 rounded-lg text-center">
+                    <p class="text-sm text-blue-200">El hospital mantiene el control total de la información en todo momento</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 7: IMPLEMENTACIÓN PILOTO
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24 bg-blue-50" id="slide-7">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Plan de Acción</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Propuesta de Implementación</h2>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8 mb-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Fase Piloto: 3 Meses</h3>
+            
+            <div class="relative">
+                <!-- Línea de tiempo -->
+                <div class="absolute left-8 top-0 bottom-0 w-1 bg-blue-200"></div>
+
+                <div class="space-y-8">
+                    <div class="flex items-start relative">
+                        <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold z-10 flex-shrink-0">1</div>
+                        <div class="ml-8 bg-blue-50 p-6 rounded-xl flex-1">
+                            <h4 class="font-bold text-gray-900 text-lg">Mes 1: Preparación</h4>
+                            <ul class="mt-3 space-y-2 text-gray-700">
+                                <li>• Designación de coordinador social del hospital</li>
+                                <li>• Capacitación del personal (4 horas)</li>
+                                <li>• Reclutamiento inicial de 10-15 voluntarios</li>
+                                <li>• Configuración técnica del sistema</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start relative">
+                        <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white font-bold z-10 flex-shrink-0">2</div>
+                        <div class="ml-8 bg-green-50 p-6 rounded-xl flex-1">
+                            <h4 class="font-bold text-gray-900 text-lg">Mes 2: Lanzamiento Piloto</h4>
+                            <ul class="mt-3 space-y-2 text-gray-700">
+                                <li>• Inicio con 5-10 pacientes de una sola unidad (ej. Geriatría)</li>
+                                <li>• Acompañamiento cercano de las primeras visitas</li>
+                                <li>• Ajustes según feedback de usuarios</li>
+                                <li>• Documentación de procesos</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start relative">
+                        <div class="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold z-10 flex-shrink-0">3</div>
+                        <div class="ml-8 bg-purple-50 p-6 rounded-xl flex-1">
+                            <h4 class="font-bold text-gray-900 text-lg">Mes 3: Evaluación y Escalamiento</h4>
+                            <ul class="mt-3 space-y-2 text-gray-700">
+                                <li>• Medición de indicadores (satisfacción, visitas, incidentes)</li>
+                                <li>• Decisión de escalamiento a otras unidades</li>
+                                <li>• Optimización del proceso</li>
+                                <li>• Planificación de sostenibilidad</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-4xl font-bold text-blue-600 mb-2">4 horas</div>
+                <div class="text-gray-600">Capacitación inicial del personal</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-4xl font-bold text-green-600 mb-2">5-10</div>
+                <div class="text-gray-600">Pacientes piloto (primera etapa)</div>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow text-center">
+                <div class="text-4xl font-bold text-purple-600 mb-2">10-15</div>
+                <div class="text-gray-600">Voluntarios iniciales</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 8: INDICADORES DE ÉXITO
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24" id="slide-8">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Medición</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">¿Cómo Sabremos que Funciona?</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Indicadores Cuantitativos -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-chart-bar text-blue-600 mr-3"></i>
+                    Indicadores Cuantitativos
+                </h3>
+                
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Cobertura de pacientes</span>
+                            <span class="text-blue-600 font-bold">Meta: 80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-blue-600 h-3 rounded-full" style="width: 80%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">% de pacientes elegibles que reciben acompañamiento</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Cumplimiento de visitas</span>
+                            <span class="text-green-600 font-bold">Meta: 90%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-green-500 h-3 rounded-full" style="width: 90%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">Visitas realizadas vs. programadas</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Retención de voluntarios</span>
+                            <span class="text-purple-600 font-bold">Meta: 75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-purple-500 h-3 rounded-full" style="width: 75%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">Voluntarios activos después de 3 meses</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium text-gray-700">Incidentes reportados</span>
+                            <span class="text-orange-600 font-bold">Meta: &lt;5%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-3">
+                            <div class="bg-orange-500 h-3 rounded-full" style="width: 5%"></div>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">% de visitas con algún incidente</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicadores Cualitativos -->
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-comments text-green-600 mr-3"></i>
+                    Indicadores Cualitativos
+                </h3>
+
+                <div class="space-y-4">
+                    <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                        <h4 class="font-bold text-gray-900 mb-2">Satisfacción del paciente</h4>
+                        <p class="text-gray-600 text-sm">Encuesta mensual de percepción del acompañamiento recibido. Escala 1-5, meta promedio 4.5</p>
+                    </div>
+
+                    <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                        <h4 class="font-bold text-gray-900 mb-2">Percepción del personal médico</h4>
+                        <p class="text-gray-600 text-sm">¿Sienten que el programa reduce su carga emocional? ¿Mejora el ambiente de la unidad?</p>
+                    </div>
+
+                    <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                        <h4 class="font-bold text-gray-900 mb-2">Experiencia del voluntario</h4>
+                        <p class="text-gray-600 text-sm">¿Se sienten acompañados, capacitados, valorados? ¿Recomendarían el programa?</p>
+                    </div>
+
+                    <div class="p-4 bg-orange-50 rounded-lg border-l-4 border-orange-500">
+                        <h4 class="font-bold text-gray-900 mb-2">Impacto en la familia</h4>
+                        <p class="text-gray-600 text-sm">En casos donde hay familia: ¿mejora su tranquilidad saber que hay acompañamiento?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 bg-gray-900 text-white rounded-xl p-6">
+            <h4 class="text-xl font-bold mb-4 text-center">Reportes Automáticos del Sistema</h4>
+            <div class="grid md:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-file-alt text-3xl text-blue-400 mb-2"></i>
+                    <div class="text-sm">Dashboard en tiempo real</div>
+                </div>
+                <div class="p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-envelope text-3xl text-green-400 mb-2"></i>
+                    <div class="text-sm">Alertas automáticas</div>
+                </div>
+                <div class="p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-chart-pie text-3xl text-purple-400 mb-2"></i>
+                    <div class="text-sm">Reportes mensuales</div>
+                </div>
+                <div class="p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-download text-3xl text-orange-400 mb-2"></i>
+                    <div class="text-sm">Exportación Excel/PDF</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 9: BENEFICIOS PARA EL HOSPITAL
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24 bg-gradient-to-br from-blue-50 to-white" id="slide-9">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-blue-600 font-semibold tracking-wide uppercase text-sm">Valor Agregado</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">¿Qué Gana el Hospital?</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover border-t-4 border-blue-500">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-heart text-3xl text-blue-600"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Humanización</h4>
+                <p class="text-gray-600 text-sm">Mejora la experiencia del paciente y la percepción de la comunidad sobre el hospital</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover border-t-4 border-green-500">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-user-md text-3xl text-green-600"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Desbloqueo Clínico</h4>
+                <p class="text-gray-600 text-sm">El personal médico se enfoca en lo clínico, no en contención emocional</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover border-t-4 border-purple-500">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-award text-3xl text-purple-600"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Reputación</h4>
+                <p class="text-gray-600 text-sm">Diferenciador competitivo, reconocimiento comunitario, posibles fondos externos</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg p-6 text-center card-hover border-t-4 border-orange-500">
+                <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-coins text-3xl text-orange-600"></i>
+                </div>
+                <h4 class="font-bold text-gray-900 mb-2">Sin Costo</h4>
+                <p class="text-gray-600 text-sm">No requiere inversión presupuestaria. Sostenido por la comunidad y voluntariado</p>
+            </div>
+        </div>
+
+        <div class="mt-12 bg-white rounded-2xl shadow-xl p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6 text-center">Posibles Impactos Medibles</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-blue-600 mb-2">-15%</div>
+                    <div class="text-gray-700 font-medium">Tiempo promedio de hospitalización</div>
+                    <p class="text-sm text-gray-500 mt-2">Pacientes con acompañamiento emocional se recuperan más rápido</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-green-600 mb-2">-20%</div>
+                    <div class="text-gray-700 font-medium">Readmisiones por crisis emocional</div>
+                    <p class="text-sm text-gray-500 mt-2">Menor estrés durante la hospitalización</p>
+                </div>
+                <div class="text-center">
+                    <div class="text-5xl font-bold text-purple-600 mb-2">+25%</div>
+                    <div class="text-gray-700 font-medium">Satisfacción del personal</div>
+                    <p class="text-sm text-gray-500 mt-2">Mejor ambiente laboral, menor burnout</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 10: PREGUNTAS PARA LOS DIRECTIVOS
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24 bg-gray-900 text-white" id="slide-10">
+    <div class="max-w-5xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-yellow-400 font-semibold tracking-wide uppercase text-sm">Feedback Necesario</span>
+            <h2 class="text-4xl md:text-5xl font-bold mt-2">Ayúdenos a Adaptar el Sistema</h2>
+            <p class="text-xl text-gray-400 mt-4">Su experiencia es clave para que esto funcione en la realidad hospitalaria</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Qué unidad sería ideal para el piloto?</h4>
+                        <p class="text-gray-400 text-sm mb-3">Geriatría, Oncología, Pediatría, UCI, otra...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Alta rotación?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Pacientes larga estadía?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Quién sería el coordinador ideal?</h4>
+                        <p class="text-gray-400 text-sm mb-3">Trabajador social, enfermera, capellán, otro...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Disponibilidad horaria?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Conocimiento de la unidad?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Qué restricciones debemos considerar?</h4>
+                        <p class="text-gray-400 text-sm mb-3">Horarios de visita, protocolos de unidad, aislamientos...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿UCI con horarios estrictos?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Pediatría sin acceso a menores?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-orange-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">4</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Cómo se identifica actualmente a estos pacientes?</h4>
+                        <p class="text-gray-400 text-sm mb-3">¿Existe un registro? ¿Quién lo hace? ¿Cuándo?</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Al ingreso?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Durante la estadía?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-red-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">5</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Qué preocupaciones legales/éticas ven?</h4>
+                        <p class="text-gray-400 text-sm mb-3">Consentimientos, responsabilidades, seguros...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Responsabilidad civil?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Consentimiento informado?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-teal-600 rounded-full flex items-center justify-center flex-shrink-0 font-bold">6</div>
+                    <div>
+                        <h4 class="font-bold text-lg mb-2">¿Qué integración necesitan con sistemas actuales?</h4>
+                        <p class="text-gray-400 text-sm mb-3">Ficha clínica, SIGGES, registro de visitantes...</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿API con ficha clínica?</span>
+                            <span class="px-3 py-1 bg-gray-700 rounded-full text-xs">¿Registro de acceso físico?</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 text-center">
+            <p class="text-yellow-400 text-lg font-medium">
+                <i class="fas fa-lightbulb mr-2"></i>
+                Cualquier otra observación, preocupación o sugerencia es bienvenida
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 11: COSTOS Y SOSTENIBILIDAD
+     ============================================ -->
+<div class="slide items-center justify-center p-8 pt-24" id="slide-11">
+    <div class="max-w-6xl w-full fade-in">
+        <div class="text-center mb-12">
+            <span class="text-green-600 font-semibold tracking-wide uppercase text-sm">Inversión</span>
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mt-2">Modelo de Sostenibilidad</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-laptop-code text-blue-600 mr-3"></i>
+                    Costos de Desarrollo (único)
+                </h3>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-blue-50 rounded-lg">
+                        <span class="text-gray-700">Desarrollo MVP completo</span>
+                        <span class="font-bold text-blue-600">$0 (Proyecto social)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span class="text-gray-700">Hosting primer año</span>
+                        <span class="font-bold text-green-600">$0 (Plan gratuito)</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span class="text-gray-700">Capacitación inicial</span>
+                        <span class="font-bold text-gray-600">4 horas (incluido)</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-green-100 rounded-lg border border-green-200">
+                    <p class="text-green-800 font-semibold text-center">
+                        <i class="fas fa-gift mr-2"></i>
+                        MVP desarrollado como proyecto de impacto social sin costo para el hospital
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                    <i class="fas fa-sync-alt text-green-600 mr-3"></i>
+                    Costos Operativos (mensuales)
+                </h3>
+                
+                <div class="space-y-4">
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span class="text-gray-700">Hosting y servidor</span>
+                        <span class="font-bold text-gray-600">$0 - $20 USD</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span class="text-gray-700">Coordinador hospital</span>
+                        <span class="font-bold text-gray-600">% de cargo existente</span>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                        <span class="text-gray-700">Capacitación voluntarios</span>
+                        <span class="font-bold text-gray-600">$0 (virtual/gratuita)</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-blue-100 rounded-lg border border-blue-200">
+                    <p class="text-blue-800 font-semibold text-center">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Posible financiamiento: Fondos de responsabilidad social, municipios, fundaciones
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-gray-900 text-white rounded-2xl p-8">
+            <h3 class="text-2xl font-bold mb-6 text-center">Opciones de Escalamiento Futuro</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="text-center p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-hospital text-4xl text-blue-400 mb-3"></i>
+                    <h4 class="font-bold mb-2">Multi-Hospital</h4>
+                    <p class="text-sm text-gray-400">Red de hospitales públicos compartiendo voluntarios</p>
+                </div>
+                <div class="text-center p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-mobile-alt text-4xl text-green-400 mb-3"></i>
+                    <h4 class="font-bold mb-2">App Móvil</h4>
+                    <p class="text-sm text-gray-400">Check-in geolocalizado, notificaciones push</p>
+                </div>
+                <div class="text-center p-4 bg-gray-800 rounded-lg">
+                    <i class="fas fa-brain text-4xl text-purple-400 mb-3"></i>
+                    <h4 class="font-bold mb-2">Matching Inteligente</h4>
+                    <p class="text-sm text-gray-400">IA para emparejar voluntarios y pacientes según personalidad</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     SLIDE 12: CIERRE Y CONTACTO
+     ============================================ -->
+<div class="slide gradient-bg items-center justify-center text-white p-8" id="slide-12">
+    <div class="text-center max-w-4xl fade-in">
+        <i class="fas fa-hands-helping text-6xl mb-8 opacity-80"></i>
+        
+        <h2 class="text-5xl md:text-6xl font-bold mb-6">Construyamos Juntos</h2>
+        <p class="text-2xl text-blue-100 mb-12">
+            Esta herramienta es suya. Ayúdenos a adaptarla a la realidad de su hospital.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-12 text-left">
+            <div class="bg-white/10 backdrop-blur p-6 rounded-xl">
+                <i class="fas fa-envelope text-3xl mb-4 text-blue-300"></i>
+                <h4 class="font-bold text-lg mb-2">Contacto</h4>
+                <p class="text-blue-100">proyecto@redhospitalaria.org</p>
+                <p class="text-blue-100">+56 9 1234 5678</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur p-6 rounded-xl">
+                <i class="fas fa-calendar-check text-3xl mb-4 text-blue-300"></i>
+                <h4 class="font-bold text-lg mb-2">Siguiente Paso</h4>
+                <p class="text-blue-100">Reunión de 1 hora para recoger feedback y definir alcance del piloto</p>
+            </div>
+            <div class="bg-white/10 backdrop-blur p-6 rounded-xl">
+                <i class="fas fa-clock text-3xl mb-4 text-blue-300"></i>
+                <h4 class="font-bold text-lg mb-2">Timeline</h4>
+                <p class="text-blue-100">Piloto operativo en 4-6 semanas desde la aprobación</p>
+            </div>
+        </div>
+
+        <div class="bg-white text-gray-900 rounded-2xl p-8 max-w-2xl mx-auto">
+            <h3 class="text-2xl font-bold mb-4">¿Preguntas?</h3>
+            <p class="text-gray-600 mb-6">Estamos aquí para escuchar sus preocupaciones, adaptar el sistema y asegurar que cumpla todos los requerimientos de su institución.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="showNotification('Gracias por su atención', 'success')" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-blue-700">
+                    <i class="fas fa-download mr-2"></i>Descargar Presentación
+                </button>
+                <button onclick="showNotification('Demo solicitada', 'info')" class="bg-gray-200 text-gray-800 px-8 py-3 rounded-lg font-bold hover:bg-gray-300">
+                    <i class="fas fa-play mr-2"></i>Ver Demo en Vivo
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-12 text-blue-200">
+            <p>Red de Acompañamiento Hospitalario • 2024</p>
+            <p class="text-sm mt-2">"Ningún paciente debe estar solo"</p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================
+     NAVEGACIÓN CON TECLADO
+     ============================================ -->
+<script>
+let currentSlide = 1;
+const totalSlides = 12;
+
+function showSlide(n) {
+    // Ocultar todas
+    document.querySelectorAll('.slide').forEach(slide => {
+        slide.classList.remove('active');
+    });
+    
+    // Validar límites
+    if (n > totalSlides) currentSlide = 1;
+    if (n < 1) currentSlide = totalSlides;
+    
+    // Mostrar actual
+    document.getElementById('slide-' + currentSlide).classList.add('active');
+    
+    // Actualizar progreso
+    document.getElementById('slide-number').textContent = currentSlide;
+    document.getElementById('progress-bar').style.width = (currentSlide / totalSlides * 100) + '%';
+    
+    // Scroll al inicio
+    window.scrollTo(0, 0);
+}
+
+function nextSlide() {
+    currentSlide++;
+    showSlide(currentSlide);
+}
+
+function prevSlide() {
+    currentSlide--;
+    showSlide(currentSlide);
+}
+
+// Navegación con teclado
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+        nextSlide();
+    } else if (e.key === 'ArrowLeft') {
+        prevSlide();
+    }
+});
+
+// Notificaciones
+function showNotification(message, type) {
+    const div = document.createElement('div');
+    div.className = `fixed top-20 right-4 bg-${type === 'success' ? 'green' : 'blue'}-500 text-white px-6 py-3 rounded-lg shadow-lg z-50 fade-in`;
+    div.innerHTML = message;
+    document.body.appendChild(div);
+    setTimeout(() => div.remove(), 3000);
+}
+
+// Inicializar
+showSlide(1);
+</script>
+
+</body>
+</html>
